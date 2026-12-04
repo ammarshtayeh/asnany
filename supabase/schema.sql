@@ -165,7 +165,10 @@ CREATE TABLE IF NOT EXISTS marketplace_ads (
 ALTER TABLE marketplace_ads ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "public read active marketplace ads" ON marketplace_ads FOR SELECT USING (is_active = true);
 CREATE POLICY "public insert marketplace ads" ON marketplace_ads FOR INSERT WITH CHECK (true);
-CREATE POLICY "admin all marketplace ads" ON marketplace_ads USING (auth.role() = 'authenticated');
+CREATE POLICY "service role marketplace ads" ON marketplace_ads
+  FOR ALL
+  USING (auth.role() = 'service_role')
+  WITH CHECK (auth.role() = 'service_role');
 
 -- Unified service listings for beauty centers, medical labs, consultations, partners, media sponsors, and future hubs
 CREATE TABLE IF NOT EXISTS medical_services (
@@ -218,7 +221,10 @@ CREATE TABLE IF NOT EXISTS discount_card_plans (
 
 ALTER TABLE discount_card_plans ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "public read active discount card plans" ON discount_card_plans FOR SELECT USING (is_active = true);
-CREATE POLICY "admin all discount card plans" ON discount_card_plans USING (true) WITH CHECK (true);
+CREATE POLICY "service role discount card plans" ON discount_card_plans
+  FOR ALL
+  USING (auth.role() = 'service_role')
+  WITH CHECK (auth.role() = 'service_role');
 
 -- Discount Card Members
 CREATE TABLE IF NOT EXISTS discount_card_members (
@@ -238,7 +244,10 @@ CREATE INDEX IF NOT EXISTS discount_card_members_status_idx ON discount_card_mem
 
 ALTER TABLE discount_card_members ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "public request discount card" ON discount_card_members FOR INSERT WITH CHECK (true);
-CREATE POLICY "admin all discount card members" ON discount_card_members USING (true) WITH CHECK (true);
+CREATE POLICY "service role discount card members" ON discount_card_members
+  FOR ALL
+  USING (auth.role() = 'service_role')
+  WITH CHECK (auth.role() = 'service_role');
 
 -- Admins Table
 CREATE TABLE admins (
@@ -254,7 +263,5 @@ CREATE POLICY "service role admins" ON admins
   USING (auth.role() = 'service_role')
   WITH CHECK (auth.role() = 'service_role');
 
--- Insert default admin account (email: admin@asnany.ps — password set via migration / first login hash)
-INSERT INTO admins (email, password)
-VALUES ('admin@asnany.ps', 'amm marking123')
-ON CONFLICT (email) DO NOTHING;
+-- Do not seed real passwords in schema. Create admins via a local gitignored script
+-- (scripts/create-portal-accounts.mjs) or insert a pbkdf2_sha256$… hash manually.

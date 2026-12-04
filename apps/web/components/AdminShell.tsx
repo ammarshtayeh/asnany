@@ -57,22 +57,22 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               </button>
             </div>
             <nav className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
-              <AdminLink href="/admin" icon={LayoutDashboard} label="الرئيسية" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/doctors" icon={Users} label="الأطباء" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/doctors?add=true" icon={Plus} label="تسجيل عيادة جديدة" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/communications" icon={MessageCircle} label="تواصل الأطباء" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/doctor-accounts" icon={KeyRound} label="حسابات الأطباء" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/appointments" icon={CalendarIcon} label="المواعيد" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/ads" icon={Megaphone} label="الإعلانات" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/stores" icon={Store} label="المتاجر" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/discount-card" icon={CreditCard} label="بطاقة الخصم" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/services" icon={Sparkles} label="خدمات المنصة" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/content" icon={FileText} label="المحتوى والعروض" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/notifications" icon={Bell} label="الإشعارات" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/ticker" icon={Newspaper} label="الشريط الإخباري" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/subscriptions" icon={Wallet} label="الاشتراكات والباقات" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/prelaunch" icon={EyeOff} label="وضع ما قبل الإطلاق" onClick={() => setMobileOpen(false)} />
-              <AdminLink href="/admin/reviews" icon={Star} label="التقييمات" onClick={() => setMobileOpen(false)} />
+              <AdminLink href="/admin" icon={LayoutDashboard} label="الرئيسية" onClick={() => setMobileOpen(false)} pathname={pathname} exact />
+              <AdminLink href="/admin/doctors" icon={Users} label="الأطباء" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/doctors?add=true" icon={Plus} label="تسجيل عيادة جديدة" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/communications" icon={MessageCircle} label="تواصل الأطباء" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/doctor-accounts" icon={KeyRound} label="حسابات الأطباء" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/appointments" icon={CalendarIcon} label="المواعيد" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/ads" icon={Megaphone} label="الإعلانات" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/stores" icon={Store} label="المتاجر" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/discount-card" icon={CreditCard} label="بطاقة الخصم" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/services" icon={Sparkles} label="خدمات المنصة" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/content" icon={FileText} label="المحتوى والعروض" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/notifications" icon={Bell} label="الإشعارات" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/ticker" icon={Newspaper} label="الشريط الإخباري" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/subscriptions" icon={Wallet} label="الاشتراكات والباقات" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/prelaunch" icon={EyeOff} label="وضع ما قبل الإطلاق" onClick={() => setMobileOpen(false)} pathname={pathname} />
+              <AdminLink href="/admin/reviews" icon={Star} label="التقييمات" onClick={() => setMobileOpen(false)} pathname={pathname} />
 
               <div className="px-3 mt-4">
                 <button
@@ -111,54 +111,22 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         </div>
 
         <nav className="flex-1 py-4 flex flex-col gap-1 px-3">
-          <Link href="/admin" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <LayoutDashboard className="w-5 h-5" /> الرئيسية
-          </Link>
-          <Link href="/admin/doctors" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Users className="w-5 h-5" /> الأطباء
-          </Link>
-          <Link href="/admin/doctors?add=true" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Plus className="w-5 h-5" /> تسجيل عيادة جديدة
-          </Link>
-          <Link href="/admin/communications" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <MessageCircle className="w-5 h-5" /> تواصل الأطباء
-          </Link>
-          <Link href="/admin/doctor-accounts" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <KeyRound className="w-5 h-5" /> حسابات الأطباء
-          </Link>
-          <Link href="/admin/appointments" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <CalendarIcon className="w-5 h-5" /> المواعيد
-          </Link>
-          <Link href="/admin/ads" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Megaphone className="w-5 h-5" /> الإعلانات
-          </Link>
-          <Link href="/admin/stores" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Store className="w-5 h-5" /> المتاجر
-          </Link>
-          <Link href="/admin/discount-card" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <CreditCard className="w-5 h-5" /> بطاقة الخصم
-          </Link>
-          <Link href="/admin/services" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Sparkles className="w-5 h-5" /> خدمات المنصة
-          </Link>
-          <Link href="/admin/content" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <FileText className="w-5 h-5" /> المحتوى والعروض
-          </Link>
-          <Link href="/admin/notifications" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Bell className="w-5 h-5" /> الإشعارات
-          </Link>
-          <Link href="/admin/ticker" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Newspaper className="w-5 h-5" /> الشريط الإخباري
-          </Link>
-          <Link href="/admin/subscriptions" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Wallet className="w-5 h-5" /> الاشتراكات والباقات
-          </Link>
-          <Link href="/admin/prelaunch" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <EyeOff className="w-5 h-5" /> وضع ما قبل الإطلاق
-          </Link>
-          <Link href="/admin/reviews" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
-            <Star className="w-5 h-5" /> التقييمات
-          </Link>
+          <AdminDesktopLink href="/admin" icon={LayoutDashboard} label="الرئيسية" pathname={pathname} exact />
+          <AdminDesktopLink href="/admin/doctors" icon={Users} label="الأطباء" pathname={pathname} />
+          <AdminDesktopLink href="/admin/doctors?add=true" icon={Plus} label="تسجيل عيادة جديدة" pathname={pathname} />
+          <AdminDesktopLink href="/admin/communications" icon={MessageCircle} label="تواصل الأطباء" pathname={pathname} />
+          <AdminDesktopLink href="/admin/doctor-accounts" icon={KeyRound} label="حسابات الأطباء" pathname={pathname} />
+          <AdminDesktopLink href="/admin/appointments" icon={CalendarIcon} label="المواعيد" pathname={pathname} />
+          <AdminDesktopLink href="/admin/ads" icon={Megaphone} label="الإعلانات" pathname={pathname} />
+          <AdminDesktopLink href="/admin/stores" icon={Store} label="المتاجر" pathname={pathname} />
+          <AdminDesktopLink href="/admin/discount-card" icon={CreditCard} label="بطاقة الخصم" pathname={pathname} />
+          <AdminDesktopLink href="/admin/services" icon={Sparkles} label="خدمات المنصة" pathname={pathname} />
+          <AdminDesktopLink href="/admin/content" icon={FileText} label="المحتوى والعروض" pathname={pathname} />
+          <AdminDesktopLink href="/admin/notifications" icon={Bell} label="الإشعارات" pathname={pathname} />
+          <AdminDesktopLink href="/admin/ticker" icon={Newspaper} label="الشريط الإخباري" pathname={pathname} />
+          <AdminDesktopLink href="/admin/subscriptions" icon={Wallet} label="الاشتراكات والباقات" pathname={pathname} />
+          <AdminDesktopLink href="/admin/prelaunch" icon={EyeOff} label="وضع ما قبل الإطلاق" pathname={pathname} />
+          <AdminDesktopLink href="/admin/reviews" icon={Star} label="التقييمات" pathname={pathname} />
 
           <div className="px-3 mt-4">
             <button
@@ -196,23 +164,61 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   );
 }
 
+function adminNavActive(pathname: string, href: string, exact?: boolean) {
+  const pathOnly = href.split("?")[0];
+  if (exact) return pathname === pathOnly;
+  if (pathOnly === "/admin") return pathname === "/admin";
+  return pathname === pathOnly || pathname.startsWith(`${pathOnly}/`);
+}
+
+function adminNavClass(active: boolean, compact = false) {
+  const base = compact
+    ? "flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors"
+    : "flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold transition-colors";
+  return active
+    ? `${base} bg-primary/25 text-white ring-1 ring-primary/40`
+    : `${base} text-slate-300 hover:bg-white/10 hover:text-white`;
+}
+
+function AdminDesktopLink({
+  href,
+  icon: Icon,
+  label,
+  pathname,
+  exact,
+}: {
+  href: string;
+  icon: any;
+  label: string;
+  pathname: string;
+  exact?: boolean;
+}) {
+  const active = adminNavActive(pathname, href, exact);
+  return (
+    <Link href={href} className={adminNavClass(active, true)}>
+      <Icon className="w-5 h-5" /> {label}
+    </Link>
+  );
+}
+
 function AdminLink({
   href,
   icon: Icon,
   label,
   onClick,
+  pathname,
+  exact,
 }: {
   href: string;
   icon: any;
   label: string;
   onClick: () => void;
+  pathname: string;
+  exact?: boolean;
 }) {
+  const active = adminNavActive(pathname, href, exact);
   return (
-    <Link
-      href={href}
-      onClick={onClick}
-      className="flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-bold text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
-    >
+    <Link href={href} onClick={onClick} className={adminNavClass(active)}>
       <Icon className="h-5 w-5" />
       {label}
     </Link>

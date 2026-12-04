@@ -12,12 +12,12 @@ function normalizeDoctorId(value?: string | string[]) {
 function BookingDoctorCard({ doctor }: { doctor: SharedDoctor }) {
   const workingHours = doctor.working_hours || {};
   return (
-    <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white/95 backdrop-blur-md shadow-2xl shadow-slate-950/5">
-      <div className="bg-gradient-to-l from-slate-950 via-slate-900 to-slate-950 px-6 py-6 text-white border-b border-amber-500/15 relative">
-        <div className="absolute top-0 right-0 h-full w-24 bg-amber-500/5 blur-xl pointer-events-none" />
-        <p className="text-xs font-black text-amber-400 tracking-wider">تم فتح الحجز على الطبيب المختار</p>
-        <h2 className="mt-2 text-2xl font-black">{doctor.name}</h2>
-        <p className="mt-1 text-sm font-bold text-slate-300">
+    <div className="overflow-hidden rounded-[2rem] border border-[#e8e4dc] bg-white shadow-soft">
+      <div className="page-hero-dark relative border-b border-white/10 px-6 py-6 text-white">
+        <div className="pointer-events-none absolute inset-0 topo-teal opacity-60" />
+        <p className="relative z-10 text-xs font-black tracking-wider text-white/80">تم فتح الحجز على الطبيب المختار</p>
+        <h2 className="relative z-10 mt-2 text-2xl font-black text-white">{doctor.name}</h2>
+        <p className="relative z-10 mt-1 text-sm font-bold text-white/75">
           {Array.isArray(doctor.specialty) ? doctor.specialty.join("، ") : doctor.specialty || "طبيب أسنان"} - {doctor.city}
         </p>
       </div>
@@ -35,7 +35,7 @@ function BookingDoctorCard({ doctor }: { doctor: SharedDoctor }) {
               <span className="rounded-full bg-rose-50 border border-rose-200/50 px-3 py-1.5 text-rose-700">غير متاح الآن</span>
             )}
             {doctor.accepts_insurance ? (
-              <span className="rounded-full bg-primary/5 border border-sky-200/50 px-3 py-1.5 text-primary">يقبل التأمين</span>
+              <span className="rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-primary">يقبل التأمين</span>
             ) : null}
           </div>
 
@@ -87,13 +87,13 @@ function BookingDoctorCard({ doctor }: { doctor: SharedDoctor }) {
           <div className="space-y-3 text-xs sm:text-sm font-black text-slate-700">
             {doctor.address || doctor.area ? (
               <div className="flex items-start gap-2 bg-white border border-slate-100 p-3 rounded-xl">
-                <MapPin className="mt-0.5 h-4 w-4 text-amber-500" />
+                <MapPin className="mt-0.5 h-4 w-4 text-primary" />
                 <span>{doctor.address || doctor.area}</span>
               </div>
             ) : null}
             {doctor.phone || doctor.whatsapp ? (
               <div className="flex items-start gap-2 bg-white border border-slate-100 p-3 rounded-xl">
-                <Phone className="mt-0.5 h-4 w-4 text-emerald-600" />
+                <Phone className="mt-0.5 h-4 w-4 text-primary" />
                 <span>{doctor.phone || doctor.whatsapp}</span>
               </div>
             ) : null}

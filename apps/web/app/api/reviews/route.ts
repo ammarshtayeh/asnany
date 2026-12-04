@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { jsonError, readJsonBody } from "@/lib/http";
+import { rateLimitResponse, withRateLimit } from "@/lib/rate-limit";
 
 export async function GET(request: Request) {
   try {
@@ -33,6 +34,9 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const rate = withRateLimit(request, "reviews-post", 5, 60_000);
+    if (!rate.ok) return rateLimitResponse(rate.retryAfter);
+
     const parsed = await readJsonBody<{
       doctor_id?: string;
       patient_name?: string;

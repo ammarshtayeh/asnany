@@ -19,7 +19,7 @@ export async function GET() {
     let appointments = data || [];
     const { data: members, error: membersError } = await supabaseAdmin
       .from("discount_card_members")
-      .select("*")
+      .select("id, phone, status, expires_at")
       .eq("status", "active");
 
     if (membersError) {

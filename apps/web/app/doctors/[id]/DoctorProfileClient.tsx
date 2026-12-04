@@ -269,13 +269,18 @@ export default function DoctorProfileClient({ doctor, canBookOnWebsite }: { doct
                   </div>
                   
                   {doctor.rating > 0 && (
-                    <div className="flex flex-col items-center bg-gradient-to-b from-yellow-50 to-amber-50/20 text-yellow-700 px-6 py-3 rounded-2xl border border-yellow-200/50 shadow-sm shadow-yellow-100">
+                    <a
+                      href="#reviews"
+                      className="flex flex-col items-center bg-gradient-to-b from-yellow-50 to-amber-50/20 text-yellow-700 px-6 py-3 rounded-2xl border border-yellow-200/50 shadow-sm shadow-yellow-100 transition hover:border-yellow-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                      aria-label="الانتقال إلى التقييمات والمراجعات"
+                    >
                       <div className="flex items-center gap-1.5 font-black text-2xl">
                         <Star className="w-6 h-6 fill-current" />
                         {doctor.rating}
                       </div>
                       <span className="text-xs font-bold opacity-80 mt-1 uppercase tracking-wider">تقييم عام</span>
-                    </div>
+                      <span className="mt-1 text-[10px] font-bold text-yellow-600/80">عرض المراجعات</span>
+                    </a>
                   )}
                 </div>
 
@@ -421,38 +426,80 @@ export default function DoctorProfileClient({ doctor, canBookOnWebsite }: { doct
             </div>
           )}
 
-          {/* Reviews — coming soon */}
-          <div className="bento-card p-8">
-            <div className="flex justify-between items-center border-b border-slate-100 pb-5 mb-5">
-              <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
-                <Star className="w-6 h-6 text-yellow-500 fill-current" /> التقييمات والمراجعات
-              </h2>
-            </div>
-            {reviewsList.length > 0 ? (
-              <div className="space-y-6">
-                {reviewsList.map((rev, index) => (
-                  <div key={index} className="bg-slate-50/50 p-6 rounded-2xl border border-slate-100/60">
-                    <div className="flex justify-between items-start mb-3">
-                      <div>
-                        <h4 className="font-bold text-slate-900">{rev.name}</h4>
-                        <span className="text-xs text-slate-400 font-bold">{rev.date}</span>
-                      </div>
-                      <div className="flex gap-0.5 text-yellow-500">
-                        {Array.from({ length: 5 }).map((_, i) => (
-                          <Star key={i} className={`w-4 h-4 ${i < rev.rating ? "fill-current" : "text-slate-200"}`} />
-                        ))}
-                      </div>
-                    </div>
-                    <p className="text-slate-600 text-sm leading-relaxed font-medium">{rev.text}</p>
-                  </div>
-                ))}
+          {/* Reviews */}
+          <div id="reviews" className="bento-card scroll-mt-24 p-6 sm:p-8">
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-[#e8e4dc] pb-5">
+              <div>
+                <h2 className="flex items-center gap-2 text-xl font-black text-slate-900">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[#e8f0ef] text-primary">
+                    <Star className="h-5 w-5 fill-current" />
+                  </span>
+                  التقييمات والمراجعات
+                </h2>
+                {reviewsList.length > 0 ? (
+                  <p className="mt-2 text-xs font-bold text-slate-500">
+                    {reviewsList.length} مراجعة منشورة
+                  </p>
+                ) : null}
               </div>
+            </div>
+
+            {reviewsList.length > 0 ? (
+              <ul className="mb-8 space-y-4">
+                {reviewsList.map((rev, index) => {
+                  const initial = (rev.name?.trim()?.charAt(0) || "م").toUpperCase();
+                  return (
+                    <li
+                      key={`${rev.name}-${rev.date}-${index}`}
+                      className="rounded-2xl border border-[#e8e4dc] bg-gradient-to-b from-white to-[#faf8f5] p-5 shadow-sm transition hover:border-primary/20 hover:shadow-md sm:p-6"
+                    >
+                      <div className="mb-4 flex items-start gap-3">
+                        <div
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#295f59] text-sm font-black text-white"
+                          aria-hidden
+                        >
+                          {initial}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="truncate text-base font-black text-slate-900">{rev.name}</h4>
+                            <time className="shrink-0 text-xs font-bold text-slate-400">
+                              {rev.date}
+                            </time>
+                          </div>
+                          <div className="mt-1.5 flex items-center gap-2" aria-label={`تقييم ${rev.rating} من 5`}>
+                            <div className="flex gap-0.5">
+                              {Array.from({ length: 5 }).map((_, i) => (
+                                <Star
+                                  key={i}
+                                  className={`h-4 w-4 ${
+                                    i < rev.rating
+                                      ? "fill-[#d4af37] text-[#d4af37]"
+                                      : "fill-transparent text-slate-200"
+                                  }`}
+                                />
+                              ))}
+                            </div>
+                            <span className="text-xs font-black text-slate-500">{rev.rating}/5</span>
+                          </div>
+                        </div>
+                      </div>
+                      {rev.text ? (
+                        <p className="border-t border-[#eeeae3] pt-4 text-sm font-medium leading-7 text-slate-700">
+                          {rev.text}
+                        </p>
+                      ) : null}
+                    </li>
+                  );
+                })}
+              </ul>
             ) : (
-              <p className="text-sm font-semibold text-slate-500 leading-7 mb-6">
+              <p className="mb-6 text-sm font-semibold leading-7 text-slate-500">
                 لا توجد تقييمات منشورة بعد. كن أول من يشارك تجربته بعد زيارة العيادة.
               </p>
             )}
-            <form onSubmit={handleReviewSubmit} className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-4">
+
+            <form onSubmit={handleReviewSubmit} className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
               <p className="text-sm font-black text-slate-800">أضف تقييمك</p>
               <input
                 value={reviewName}
@@ -468,6 +515,7 @@ export default function DoctorProfileClient({ doctor, canBookOnWebsite }: { doct
                     type="button"
                     onClick={() => setReviewRating(value)}
                     className={`rounded-lg px-2 py-1 text-sm font-black ${reviewRating >= value ? "text-amber-500" : "text-slate-300"}`}
+                    aria-label={`تقييم ${value}`}
                   >
                     ★
                   </button>

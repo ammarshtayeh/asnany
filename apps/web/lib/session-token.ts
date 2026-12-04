@@ -24,28 +24,38 @@ function base64UrlDecode(value: string) {
   return Buffer.from(padded, "base64").toString("utf8");
 }
 
-function getSessionSecret() {
+const DEV_FALLBACK_SECRET = "development-session-secret";
+
+function getSessionSecret(): string | null {
   const secret = process.env.AUTH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!secret && process.env.NODE_ENV === "production") {
-    console.error("AUTH_SECRET is missing — set it in Vercel environment variables.");
+  if (secret) return secret;
+
+  if (process.env.NODE_ENV === "production") {
+    console.error("AUTH_SECRET is missing — refusing to sign/verify sessions. Set AUTH_SECRET in Vercel.");
+    return null;
   }
 
-  return secret || "development-session-secret";
+  return DEV_FALLBACK_SECRET;
 }
 
-function sign(payload: string) {
-  return base64UrlEncode(createHmac("sha256", getSessionSecret()).update(payload).digest());
+function sign(payload: string, secret: string) {
+  return base64UrlEncode(createHmac("sha256", secret).update(payload).digest());
 }
 
 export function createSessionToken({ sub, role, maxAgeSeconds }: { sub: string; role: SessionRole; maxAgeSeconds: number }) {
+  const secret = getSessionSecret();
+  if (!secret) {
+    throw new Error("AUTH_SECRET is not configured");
+  }
+
   const payload: SessionPayload = {
     sub,
     role,
     exp: Math.floor(Date.now() / 1000) + maxAgeSeconds,
   };
   const encodedPayload = base64UrlEncode(JSON.stringify(payload));
-  return `${encodedPayload}.${sign(encodedPayload)}`;
+  return `${encodedPayload}.${sign(encodedPayload, secret)}`;
 }
 
 export function verifySessionToken(token: string | undefined | null, role?: SessionRole) {
@@ -53,7 +63,10 @@ export function verifySessionToken(token: string | undefined | null, role?: Sess
   const [encodedPayload, signature] = token.split(".");
   if (!encodedPayload || !signature) return null;
 
-  const expected = sign(encodedPayload);
+  const secret = getSessionSecret();
+  if (!secret) return null;
+
+  const expected = sign(encodedPayload, secret);
   const signatureBuffer = encoder.encode(signature);
   const expectedBuffer = encoder.encode(expected);
   if (signatureBuffer.length !== expectedBuffer.length || !timingSafeEqual(signatureBuffer, expectedBuffer)) return null;

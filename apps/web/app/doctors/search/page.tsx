@@ -7,6 +7,16 @@ import { Doctor } from '@pal-dental/shared';
 import { ArrowRight, Calendar, MapPin, PhoneCall, Search, Star } from 'lucide-react';
 import EmptyStateCTA from '@/components/EmptyStateCTA';
 import { CITIES, SPECIALTIES } from '@/lib/constants';
+import {
+  INSURANCE_FILTER_ANY,
+  INSURANCE_FILTER_NO,
+  INSURANCE_FILTER_YES,
+  INSURANCE_GROUPS,
+  doctorAcceptsInsurance,
+  insuranceBadgeLabel,
+  isValidInsuranceFilter,
+  resolveInsuranceName,
+} from '@/lib/insurances';
 
 type FilterKey = 'city' | 'specialty' | 'insurance';
 
@@ -20,7 +30,14 @@ function SearchPageContent() {
   const city = searchParams?.get('city') || '';
   const specialty = searchParams?.get('specialty') || '';
   const insuranceParam = searchParams?.get('insurance') || '';
-  const insurance = insuranceParam === 'yes' || insuranceParam === 'no' ? insuranceParam : 'any';
+  const insurance = (() => {
+    if (!insuranceParam || insuranceParam === INSURANCE_FILTER_ANY) return INSURANCE_FILTER_ANY;
+    if (insuranceParam === INSURANCE_FILTER_YES || insuranceParam === INSURANCE_FILTER_NO) {
+      return insuranceParam;
+    }
+    if (!isValidInsuranceFilter(insuranceParam)) return INSURANCE_FILTER_ANY;
+    return resolveInsuranceName(insuranceParam) || insuranceParam;
+  })();
 
   const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,9 +90,7 @@ function SearchPageContent() {
 
   const needle = query.trim().toLowerCase();
   const visibleDoctors = doctors.filter((doctor) => {
-    const acceptsInsurance = Boolean(doctor.acceptsInsurance || doctor.accepts_insurance);
-    if (insurance === 'yes' && !acceptsInsurance) return false;
-    if (insurance === 'no' && acceptsInsurance) return false;
+    if (!doctorAcceptsInsurance(doctor, insurance)) return false;
     if (!needle) return true;
     return [doctor.name, doctor.city, doctor.area, ...(Array.isArray(doctor.specialty) ? doctor.specialty : [doctor.specialty, doctor.category])]
       .filter(Boolean)
@@ -140,9 +155,16 @@ function SearchPageContent() {
                 onChange={(e) => handleFilterChange('insurance', e.target.value)}
                 className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-extrabold text-slate-800 outline-none focus:border-primary/40"
               >
-                <option value="any">كل خيارات التأمين</option>
-                <option value="yes">يقبل التأمين</option>
-                <option value="no">دفع شخصي فقط</option>
+                <option value={INSURANCE_FILTER_ANY}>كل خيارات التأمين</option>
+                <option value={INSURANCE_FILTER_YES}>يقبل التأمين</option>
+                <option value={INSURANCE_FILTER_NO}>دفع شخصي فقط</option>
+                {INSURANCE_GROUPS.map((group) => (
+                  <optgroup key={group.id} label={group.label}>
+                    {group.companies.map((company) => (
+                      <option key={company} value={company}>{company}</option>
+                    ))}
+                  </optgroup>
+                ))}
               </select>
             </div>
           </div>
@@ -231,8 +253,11 @@ function SearchPageContent() {
                         <Star className="h-4 w-4 fill-amber-500 text-amber-500" />
                         {(doctor.rating && Number(doctor.rating) > 0) ? doctor.rating : '—'}
                       </span>
-                      <span className={`rounded-lg border px-2.5 py-1 ${(doctor.acceptsInsurance || doctor.accepts_insurance) ? 'border-emerald-100 bg-emerald-50 text-emerald-700' : 'border-slate-100 bg-slate-50 text-slate-500'}`}>
-                        {(doctor.acceptsInsurance || doctor.accepts_insurance) ? 'يقبل التأمين' : 'دفع شخصي'}
+                      <span
+                        className={`max-w-[11rem] truncate rounded-lg border px-2.5 py-1 ${(doctor.acceptsInsurance || doctor.accepts_insurance) ? 'border-emerald-100 bg-emerald-50 text-emerald-700' : 'border-slate-100 bg-slate-50 text-slate-500'}`}
+                        title={insuranceBadgeLabel(doctor)}
+                      >
+                        {insuranceBadgeLabel(doctor)}
                       </span>
                     </div>
                     <div className="flex gap-2">

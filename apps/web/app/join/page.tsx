@@ -39,7 +39,7 @@ export default function JoinAsDoctor() {
             </ul>
           </div>
           <div className="space-y-3 pt-8">
-            <Link href="/subscriptions" className="btn-malama-outline block w-full py-3 text-center text-emerald-700">
+            <Link href="/subscriptions" className="btn-malama-outline block w-full py-3 text-center">
               عرض باقات الاشتراك والأسعار
             </Link>
             <Link href="/doctors/register" className="btn-malama block w-full justify-center py-3.5">

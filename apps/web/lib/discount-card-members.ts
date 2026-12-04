@@ -39,18 +39,19 @@ export function isActiveDiscountMember(member: DiscountCardMember) {
 }
 
 export function attachDiscountCardStatus<T extends Record<string, any>>(appointments: T[], members: DiscountCardMember[]) {
-  const activeMembers = members.filter(isActiveDiscountMember);
+  const activePhones = new Set(
+    members.filter(isActiveDiscountMember).map((item) => normalizePhone(item.phone)).filter(Boolean),
+  );
+
   return appointments.map((appointment) => {
     const appointmentPhone = normalizePhone(appointment.patient_phone);
-    const member = activeMembers.find((item) => {
-      // Phone-only match — never name-only (shared Arabic names caused false discounts)
-      return Boolean(appointmentPhone) && normalizePhone(item.phone) === appointmentPhone;
-    });
+    const hasActiveCard = Boolean(appointmentPhone) && activePhones.has(appointmentPhone);
 
     return {
       ...appointment,
-      discount_card_status: member ? "active" : "none",
-      discount_card_member: member || null,
+      discount_card_status: hasActiveCard ? "active" : "none",
+      // Never return full member PII to doctor/admin appointment clients
+      discount_card_member: null,
     };
   });
 }

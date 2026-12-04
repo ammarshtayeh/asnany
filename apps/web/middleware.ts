@@ -9,14 +9,17 @@ function base64UrlDecode(value: string) {
   return Uint8Array.from(atob(padded), (character) => character.charCodeAt(0));
 }
 
-function getSessionSecret() {
+function getSessionSecret(): string | null {
   const secret = process.env.AUTH_SECRET || process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-  if (!secret && process.env.NODE_ENV === 'production') {
-    console.error('AUTH_SECRET is missing — set it in Vercel environment variables.');
+  if (secret) return secret;
+
+  if (process.env.NODE_ENV === 'production') {
+    console.error('AUTH_SECRET is missing — refusing to verify sessions. Set AUTH_SECRET in Vercel.');
+    return null;
   }
 
-  return secret || 'development-session-secret';
+  return 'development-session-secret';
 }
 
 async function verifySignedToken(token: string | undefined, role: SessionRole) {
@@ -24,10 +27,13 @@ async function verifySignedToken(token: string | undefined, role: SessionRole) {
   const [encodedPayload, signature] = token.split('.');
   if (!encodedPayload || !signature) return false;
 
+  const secret = getSessionSecret();
+  if (!secret) return false;
+
   try {
     const key = await crypto.subtle.importKey(
       'raw',
-      new TextEncoder().encode(getSessionSecret()),
+      new TextEncoder().encode(secret),
       { name: 'HMAC', hash: 'SHA-256' },
       false,
       ['verify']

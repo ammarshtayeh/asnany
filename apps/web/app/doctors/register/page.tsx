@@ -8,6 +8,7 @@ import {
   Camera, Navigation, Save, X, Info
 } from "lucide-react";
 import AdminImageUpload from "@/components/AdminImageUpload";
+import { INSURANCE_GROUPS } from "@/lib/insurances";
 
 const LocationPickerMap = dynamic(() => import("@/components/LocationPickerMap"), { ssr: false });
 
@@ -39,8 +40,6 @@ export default function DoctorRegister() {
   const [saving, setSaving] = useState(false);
   const [success, setSuccess] = useState(false);
   const [formError, setFormError] = useState("");
-
-  const insurancesList = ["التكافل", "ترست", "المشرق", "تمكين", "المجموعة الأهلية"];
 
   // When doctor clicks "تحديد موقع عيادتي" — get GPS first, then open map there
   const handleOpenMap = () => {
@@ -364,37 +363,42 @@ export default function DoctorRegister() {
                 </div>
 
                 {acceptsInsurance && (
-                  <div className="pt-2 border-t border-slate-200/60">
-                    <label className="block text-xs font-black text-slate-500 mb-2">حدد شركات التأمين التي تتعامل معها عيادتك:</label>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      {insurancesList.map((ins) => {
-                        const isChecked = selectedInsurances.includes(ins);
-                        return (
-                          <label
-                            key={ins}
-                            className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-bold cursor-pointer transition-all ${
-                              isChecked
-                                ? "bg-primary/5/50 border-sky-200 text-primary"
-                                : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
-                            }`}
-                          >
-                            <input
-                              type="checkbox"
-                              checked={isChecked}
-                              onChange={() => {
-                                if (isChecked) {
-                                  setSelectedInsurances(selectedInsurances.filter((i) => i !== ins));
-                                } else {
-                                  setSelectedInsurances([...selectedInsurances, ins]);
-                                }
-                              }}
-                              className="w-4 h-4 text-primary border-slate-300 rounded focus:ring-sky-400"
-                            />
-                            {ins}
-                          </label>
-                        );
-                      })}
-                    </div>
+                  <div className="pt-2 border-t border-slate-200/60 space-y-4">
+                    <label className="block text-xs font-black text-slate-500">حدد شركات التأمين التي تتعامل معها عيادتك:</label>
+                    {INSURANCE_GROUPS.map((group) => (
+                      <div key={group.id} className="space-y-2">
+                        <p className="text-[11px] font-black text-slate-400">{group.label}</p>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {group.companies.map((ins) => {
+                            const isChecked = selectedInsurances.includes(ins);
+                            return (
+                              <label
+                                key={ins}
+                                className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-bold cursor-pointer transition-all ${
+                                  isChecked
+                                    ? "bg-primary/5/50 border-sky-200 text-primary"
+                                    : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                                }`}
+                              >
+                                <input
+                                  type="checkbox"
+                                  checked={isChecked}
+                                  onChange={() => {
+                                    if (isChecked) {
+                                      setSelectedInsurances(selectedInsurances.filter((i) => i !== ins));
+                                    } else {
+                                      setSelectedInsurances([...selectedInsurances, ins]);
+                                    }
+                                  }}
+                                  className="w-4 h-4 shrink-0 text-primary border-slate-300 rounded focus:ring-sky-400"
+                                />
+                                <span className="leading-snug">{ins}</span>
+                              </label>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
                   </div>
                 )}
               </div>

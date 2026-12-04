@@ -27,6 +27,14 @@ import AdSlider from "@/components/AdSlider";
 import { CITIES, HOME_DOCTORS_PAGE_SIZE } from "@/lib/constants";
 import { cityMatchesFilter } from "@/lib/city-match";
 import { getDistance } from "@/lib/distance";
+import {
+  INSURANCE_FILTER_NO,
+  INSURANCE_FILTER_YES,
+  INSURANCE_GROUPS,
+  doctorAcceptsInsurance,
+  isValidInsuranceFilter,
+  resolveInsuranceName,
+} from "@/lib/insurances";
 import { doctorMapCoordinates } from "@/lib/map-links";
 import { requestAccuratePosition, type UserMapLocation } from "@/lib/geolocation";
 import { Advertisement, Doctor } from "@/lib/types";
@@ -57,8 +65,6 @@ const QUICK_CATEGORIES = [
   { id: "eyes", label: "عيون", icon: Eye, color: "text-primary", bg: "bg-primary/10" },
   { id: "ent", label: "أنف وأذن وحنجرة", icon: Ear, color: "text-[#1a7a64]", bg: "bg-[#eef6f3]" },
 ];
-
-const PALESTINIAN_INSURANCES = ["التكافل", "ترست", "المشرق", "تمكين", "المجموعة الأهلية"];
 
 const HOW_IT_WORKS = [
   { title: "ابحث", desc: "اختر التخصص والمدينة، أو رتّب النتائج حسب الأقرب لك.", icon: Search },
@@ -190,7 +196,12 @@ export default function HomeClient({ initialDoctors }: { initialDoctors: Doctor[
     const status = params.get("status") || "";
 
     const validCity = CITIES.includes(city) ? city : "";
-    const validInsurance = PALESTINIAN_INSURANCES.includes(insurance) ? insurance : "";
+    const validInsurance = (() => {
+      if (!insurance) return "";
+      if (insurance === INSURANCE_FILTER_YES || insurance === INSURANCE_FILTER_NO) return insurance;
+      if (!isValidInsuranceFilter(insurance)) return "";
+      return resolveInsuranceName(insurance) || insurance;
+    })();
     const validStatus = WORK_STATUS_VALUES.find((value) => value === status);
 
     if (q) setSearchQuery(q);
@@ -257,7 +268,7 @@ export default function HomeClient({ initialDoctors }: { initialDoctors: Doctor[
       );
     }
     if (selectedInsurance) {
-      result = result.filter((doc) => doc.accepts_insurance && doc.insurance_list?.includes(selectedInsurance));
+      result = result.filter((doc) => doctorAcceptsInsurance(doc, selectedInsurance));
     }
     if (selectedWorkStatus === "open") result = result.filter((doc) => isDoctorOpenNow(doc.working_hours));
     if (selectedWorkStatus === "closed") result = result.filter((doc) => !isDoctorOpenNow(doc.working_hours));
@@ -465,7 +476,15 @@ export default function HomeClient({ initialDoctors }: { initialDoctors: Doctor[
               <SelectShellLight icon={<ShieldCheck className="h-5 w-5 text-primary" />}>
                 <select value={selectedInsurance} onChange={(event) => setSelectedInsurance(event.target.value)} className="w-full cursor-pointer appearance-none bg-transparent py-3 pl-6 text-sm font-extrabold text-slate-800 outline-none">
                   <option value="">كل التأمينات</option>
-                  {PALESTINIAN_INSURANCES.map((insurance) => <option key={insurance} value={insurance}>{insurance}</option>)}
+                  <option value={INSURANCE_FILTER_YES}>يقبل التأمين</option>
+                  <option value={INSURANCE_FILTER_NO}>دفع شخصي فقط</option>
+                  {INSURANCE_GROUPS.map((group) => (
+                    <optgroup key={group.id} label={group.label}>
+                      {group.companies.map((company) => (
+                        <option key={company} value={company}>{company}</option>
+                      ))}
+                    </optgroup>
+                  ))}
                 </select>
               </SelectShellLight>
             </div>

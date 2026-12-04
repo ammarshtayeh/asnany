@@ -33,6 +33,9 @@ web-dev.err.log
 .env.test.local
 .env.production.local
 
+# Local-only scripts that may contain portal passwords
+scripts/create-portal-accounts.mjs
+
 # vercel
 .vercel
 

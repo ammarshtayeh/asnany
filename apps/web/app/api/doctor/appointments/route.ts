@@ -19,15 +19,16 @@ export async function GET(request: Request) {
     if (error) throw error;
 
     let appointments = data || [];
+    // Server-side match only — never select name/notes or return member rows to the client
     const { data: members, error: membersError } = await supabaseAdmin
       .from("discount_card_members")
-      .select("*")
+      .select("phone, status, expires_at")
       .eq("status", "active");
 
     if (membersError) {
       if (!isMissingDiscountMemberTable(membersError)) throw membersError;
     } else {
-      appointments = attachDiscountCardStatus(data || [], members || []);
+      appointments = attachDiscountCardStatus(data || [], (members || []) as any);
     }
 
     return NextResponse.json({ success: true, appointments });

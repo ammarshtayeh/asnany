@@ -65,18 +65,18 @@ export default function SubscriptionPackagesSection({ compact = false, showCta =
           </p>
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 pt-4 md:grid-cols-3">
           {packages.map((pkg) => {
             const recommended = pkg.slug === RECOMMENDED_PACKAGE_SLUG;
             return (
               <article
                 key={pkg.id}
-                className={`relative flex flex-col rounded-3xl border bg-white p-6 shadow-lg transition hover:-translate-y-1 ${
-                  recommended ? "border-primary/40 ring-2 ring-primary/10" : "border-slate-200"
+                className={`bento-card relative flex flex-col overflow-visible p-6 transition hover:-translate-y-0.5 ${
+                  recommended ? "border-primary/40 ring-2 ring-primary/10" : ""
                 }`}
               >
                 {recommended ? (
-                  <span className="absolute -top-3 left-4 inline-flex items-center gap-1 rounded-full bg-[#0c5e47] px-3 py-1 text-[10px] font-black text-white">
+                  <span className="absolute -top-3 left-4 z-10 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-[10px] font-black text-white shadow-soft">
                     <Star className="h-3 w-3 fill-current" /> الأكثر طلباً
                   </span>
                 ) : null}
@@ -102,8 +102,8 @@ export default function SubscriptionPackagesSection({ compact = false, showCta =
                 {showCta ? (
                   <Link
                     href={`/subscriptions?package=${pkg.slug}`}
-                    className={`mt-6 block rounded-2xl py-3 text-center text-sm font-black transition ${
-                      recommended ? "bg-primary text-white hover:bg-primary-dark" : "bg-slate-900 text-white hover:bg-slate-800"
+                    className={`mt-6 block w-full py-3 text-center text-sm ${
+                      recommended ? "btn-malama" : "btn-malama-outline"
                     }`}
                   >
                     اشترك الآن
@@ -116,10 +116,7 @@ export default function SubscriptionPackagesSection({ compact = false, showCta =
 
         {showCta ? (
           <div className="mt-8 text-center">
-            <Link
-              href="/subscriptions"
-              className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-3 text-sm font-black text-slate-800 shadow-sm hover:bg-slate-50"
-            >
+            <Link href="/subscriptions" className="btn-malama-outline inline-flex items-center gap-2 px-6 py-3 text-sm">
               مقارنة كاملة وطلب تفعيل
               <ArrowLeft className="h-4 w-4" />
             </Link>

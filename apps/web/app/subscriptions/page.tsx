@@ -80,19 +80,19 @@ export default function SubscriptionsPage() {
       </div>
 
       <div className="section-shell relative z-10 -mt-12 pb-24">
-      <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-3">
+      <div className="mx-auto grid max-w-6xl gap-6 pt-4 lg:grid-cols-3">
         {(loading ? [] : packages).map((pkg) => {
           const recommended = pkg.slug === RECOMMENDED_PACKAGE_SLUG;
           const selected = form.package_id === pkg.id;
           return (
             <article
               key={pkg.id}
-              className={`bento-card relative p-6 transition ${
+              className={`bento-card relative overflow-visible p-6 transition ${
                 selected ? "ring-2 ring-primary" : recommended ? "border-primary/30" : ""
               }`}
             >
               {recommended ? (
-                <span className="absolute -top-3 right-4 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-[10px] font-extrabold text-white">
+                <span className="absolute -top-3 right-4 z-10 inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-[10px] font-extrabold text-white shadow-soft">
                   <Star className="h-3 w-3 fill-current" /> الأكثر طلباً
                 </span>
               ) : null}

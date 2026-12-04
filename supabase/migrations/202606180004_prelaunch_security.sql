@@ -10,10 +10,8 @@ CREATE POLICY "service role admins" ON admins
   USING (auth.role() = 'service_role')
   WITH CHECK (auth.role() = 'service_role');
 
--- Set admin password (hashed on first login via web API)
-UPDATE admins
-SET password = 'amm marking123'
-WHERE email = 'admin@asnany.ps';
+-- Do not store plaintext admin passwords in migrations.
+-- Set admin credentials via a local gitignored script or a one-off hashed UPDATE in the dashboard.
 
 -- Ensure new doctors are never public until admin verifies
 COMMENT ON COLUMN doctors.verified IS 'Must be true for public listing; set by admin approval only';

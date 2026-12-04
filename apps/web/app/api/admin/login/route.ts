@@ -51,6 +51,9 @@ export async function POST(request: Request) {
     return response;
   } catch (err: any) {
     console.error("Login API Error:", err);
+    if (String(err?.message || "").includes("AUTH_SECRET")) {
+      return NextResponse.json({ error: "إعدادات الجلسة غير مكتملة على الخادم" }, { status: 503 });
+    }
     return NextResponse.json({ error: "حدث خطأ أثناء تسجيل الدخول" }, { status: 500 });
   }
 }

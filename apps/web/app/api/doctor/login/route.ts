@@ -56,6 +56,9 @@ export async function POST(request: Request) {
     return response;
   } catch (err: any) {
     console.error("Doctor login error:", err);
+    if (String(err?.message || "").includes("AUTH_SECRET")) {
+      return NextResponse.json({ error: "إعدادات الجلسة غير مكتملة على الخادم" }, { status: 503 });
+    }
     return NextResponse.json({ error: err.message || "تعذر تسجيل الدخول" }, { status: 500 });
   }
 }
