@@ -9,7 +9,7 @@ import NotificationSoundBridge from "@/components/NotificationSoundBridge";
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const [copied, setCopied] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
 
   if (pathname === "/admin/login") {
     return <>{children}</>;

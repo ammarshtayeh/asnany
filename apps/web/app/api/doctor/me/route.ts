@@ -27,7 +27,7 @@ export async function GET(request: Request) {
     if (membersError) {
       if (!isMissingDiscountMemberTable(membersError)) throw membersError;
     } else {
-      appointmentsWithDiscountStatus = attachDiscountCardStatus(appointments || [], (members || []) as any);
+      appointmentsWithDiscountStatus = attachDiscountCardStatus(appointments || [], members || []);
     }
 
     return NextResponse.json({

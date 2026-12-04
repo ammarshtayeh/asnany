@@ -12,6 +12,13 @@ export type DiscountCardMember = {
   updated_at?: string;
 };
 
+/** Minimal fields needed to match active cards to appointments (avoids selecting PII like full_name). */
+export type DiscountCardMemberLookup = {
+  phone: string;
+  status: DiscountCardStatus;
+  expires_at?: string | null;
+};
+
 export function normalizePhone(value?: string | null) {
   return String(value || "").replace(/[^0-9]/g, "");
 }
@@ -32,13 +39,13 @@ export function normalizeDiscountCardMember(body: any) {
   };
 }
 
-export function isActiveDiscountMember(member: DiscountCardMember) {
+export function isActiveDiscountMember(member: DiscountCardMemberLookup) {
   if (member.status !== "active") return false;
   if (!member.expires_at) return true;
   return new Date(member.expires_at).getTime() >= Date.now();
 }
 
-export function attachDiscountCardStatus<T extends Record<string, any>>(appointments: T[], members: DiscountCardMember[]) {
+export function attachDiscountCardStatus<T extends Record<string, any>>(appointments: T[], members: DiscountCardMemberLookup[]) {
   const activePhones = new Set(
     members.filter(isActiveDiscountMember).map((item) => normalizePhone(item.phone)).filter(Boolean),
   );
