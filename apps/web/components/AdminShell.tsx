@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { Users, Calendar as CalendarIcon, Megaphone, Store, Star, LayoutDashboard, LogOut, Sparkles, Menu, X, FileText, KeyRound, Plus, Link2, Check, CreditCard, Newspaper, Wallet, Bell, EyeOff } from "lucide-react";
+import { Users, Calendar as CalendarIcon, Megaphone, Store, Star, LayoutDashboard, LogOut, Sparkles, Menu, X, FileText, KeyRound, Plus, Link2, Check, CreditCard, Newspaper, Wallet, Bell, EyeOff, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import NotificationSoundBridge from "@/components/NotificationSoundBridge";
 
@@ -60,6 +60,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <AdminLink href="/admin" icon={LayoutDashboard} label="الرئيسية" onClick={() => setMobileOpen(false)} />
               <AdminLink href="/admin/doctors" icon={Users} label="الأطباء" onClick={() => setMobileOpen(false)} />
               <AdminLink href="/admin/doctors?add=true" icon={Plus} label="تسجيل عيادة جديدة" onClick={() => setMobileOpen(false)} />
+              <AdminLink href="/admin/communications" icon={MessageCircle} label="تواصل الأطباء" onClick={() => setMobileOpen(false)} />
               <AdminLink href="/admin/doctor-accounts" icon={KeyRound} label="حسابات الأطباء" onClick={() => setMobileOpen(false)} />
               <AdminLink href="/admin/appointments" icon={CalendarIcon} label="المواعيد" onClick={() => setMobileOpen(false)} />
               <AdminLink href="/admin/ads" icon={Megaphone} label="الإعلانات" onClick={() => setMobileOpen(false)} />
@@ -118,6 +119,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           </Link>
           <Link href="/admin/doctors?add=true" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
             <Plus className="w-5 h-5" /> تسجيل عيادة جديدة
+          </Link>
+          <Link href="/admin/communications" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
+            <MessageCircle className="w-5 h-5" /> تواصل الأطباء
           </Link>
           <Link href="/admin/doctor-accounts" className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white transition-colors">
             <KeyRound className="w-5 h-5" /> حسابات الأطباء
